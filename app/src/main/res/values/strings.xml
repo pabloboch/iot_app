@@ -1,0 +1,164 @@
+<resources>
+
+    <!-- ===== App ===== -->
+    <string name="app_name">SafeHome IoT</string>
+    <string name="brand_name">SafeHome IoT</string>
+
+    <!-- ===== Navegación ===== -->
+    <string name="nav_home">Inicio</string>
+    <string name="nav_history">Historial</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <!-- ===== Login ===== -->
+    <string name="login_eyebrow">SEGURIDAD INTELIGENTE</string>
+    <string name="login_title">Bienvenido</string>
+    <string name="login_subtitle">Inicia sesión para monitorear tu hogar</string>
+    <string name="login_label_email">CORREO ELECTRÓNICO</string>
+    <string name="login_label_password">CONTRASEÑA</string>
+    <string name="login_placeholder_email">nombre@correo.com</string>
+    <string name="login_placeholder_password">Ingresa tu contraseña</string>
+    <string name="login_forgot_password">¿Olvidaste tu contraseña?</string>
+    <string name="login_btn_primary">Iniciar sesión</string>
+    <string name="login_note_security">Conexión cifrada de extremo a extremo</string>
+    <string name="login_cd_show_password">Mostrar contraseña</string>
+    <string name="login_cd_hide_password">Ocultar contraseña</string>
+    <string name="login_error_email_empty">Ingresa tu correo electrónico</string>
+    <string name="login_error_email_invalid">Ingresa un correo electrónico válido</string>
+    <string name="login_error_password_short">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="login_error_generic">Error de autenticación</string>
+    <string name="login_welcome">Bienvenido</string>
+    <string name="login_reset_sent">Correo de recuperación enviado</string>
+
+    <!-- ===== Inicio ===== -->
+    <string name="home_title">Mi Hogar</string>
+    <string name="home_chip_controller_format">ESP32: %1$s</string>
+    <string name="home_controller_online">Online</string>
+    <string name="home_controller_offline">Sin datos</string>
+    <string name="home_cd_notifications">Notificaciones</string>
+
+    <!-- ===== Contingencia (ver docs/CONTINGENCIA.md) ===== -->
+    <string name="home_offline_title">Sin conexión con el controlador</string>
+    <string name="home_offline_desc">Última actualización: %1$s</string>
+    <string name="home_offline_never">Nunca se recibieron datos</string>
+    <string name="home_stale_minutes_format">hace %1$d min</string>
+    <string name="home_stale_seconds_format">hace %1$d s</string>
+    <string name="home_offline_banner">Mostrando el último estado conocido</string>
+    <string name="home_command_expired">No confirmada (la orden caducó)</string>
+    <string name="home_offline_command_blocked">Sin conexión: la orden no se envió</string>
+    <string name="home_command_sent_format">Orden enviada: %1$s</string>
+
+    <string name="home_state_armed">Sistema armado</string>
+    <string name="home_state_armed_desc">Tu hogar está protegido</string>
+    <string name="home_state_disarmed">Sistema desarmado</string>
+    <string name="home_state_disarmed_desc">La protección está pausada</string>
+    <string name="home_state_unknown">Estado desconocido</string>
+    <string name="home_state_unknown_desc">Esperando al controlador…</string>
+
+    <string name="home_section_sensors">Sensores</string>
+    <string name="home_sensors_connected_format">%1$d conectados</string>
+    <string name="home_sensor_pir1_name">Sensor PIR 1</string>
+    <string name="home_sensor_pir1_location">Entrada principal</string>
+    <string name="home_sensor_pir2_name">Sensor PIR 2</string>
+    <string name="home_sensor_pir2_location">Sala de estar</string>
+    <string name="home_sensor_no_motion">Sin movimiento</string>
+    <string name="home_sensor_motion">¡Movimiento detectado!</string>
+
+    <string name="home_section_siren">Sirena</string>
+    <string name="home_siren_off">Sirena apagada</string>
+    <string name="home_siren_on">Sirena activada</string>
+    <string name="home_siren_desc_off">Sin actividad sonora</string>
+    <string name="home_siren_desc_on">Alerta sonora en curso</string>
+    <string name="home_cd_siren">Activar o apagar sirena</string>
+
+    <string name="home_section_log">Registro de eventos</string>
+    <string name="home_btn_clear_log">Limpiar</string>
+    <string name="home_live_indicator">EN VIVO</string>
+
+    <!-- ===== Historial ===== -->
+    <string name="history_eyebrow">ACTIVIDAD RECIENTE</string>
+    <string name="history_title">Historial de alertas</string>
+    <string name="history_filter_all">Todos los eventos</string>
+    <string name="history_filter_alerts">Solo alertas</string>
+    <string name="history_filter_cd">Filtrar solo alertas</string>
+    <string name="history_metric_week">Eventos esta semana</string>
+    <string name="history_metric_handled">Alertas atendidas</string>
+    <string name="history_metric_unknown">—</string>
+    <string name="history_count_format">%1$d eventos</string>
+    <string name="history_empty">Aún no hay eventos registrados</string>
+    <string name="history_offline_banner">Sin conexión · mostrando historial guardado</string>
+
+    <!-- ===== Ajustes ===== -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_role">Cuenta principal</string>
+    <string name="settings_verified_badge">Verificada</string>
+    <string name="settings_section_home">Configuración del hogar</string>
+    <string name="settings_option_home">Mi hogar</string>
+    <string name="settings_option_home_subtitle">Casa principal · %1$d sensores</string>
+    <string name="settings_option_notifications">Notificaciones</string>
+    <string name="settings_option_notifications_subtitle">Alertas críticas activadas</string>
+    <string name="settings_option_security">Seguridad y acceso</string>
+    <string name="settings_option_security_subtitle">Contraseña y dispositivos</string>
+    <string name="settings_section_controller">Controlador</string>
+    <string name="settings_controller_connected">Controlador conectado</string>
+    <string name="settings_controller_name">ESP32 SafeHome</string>
+    <string name="settings_controller_last_update">Actualizado hace un momento</string>
+    <string name="settings_logout">Cerrar sesión</string>
+    <string name="settings_version_format">SafeHome IoT · Versión %1$s</string>
+    <string name="settings_session_closed">Sesión cerrada</string>
+
+    <!-- ===== Nombres de eventos (telemetría) ===== -->
+    <string name="event_motion">Movimiento detectado</string>
+    <string name="event_armed">Sistema armado</string>
+    <string name="event_disarmed">Sistema desarmado</string>
+    <string name="event_manual_mute">Sirena silenciada</string>
+    <string name="event_unknown">Evento desconocido</string>
+    <string name="event_detail_notified">Notificación enviada al móvil</string>
+    <string name="event_detail_app">Activado desde la aplicación</string>
+    <string name="event_detail_app_off">Desactivado desde la aplicación</string>
+
+    <!-- ===== Fechas relativas ===== -->
+    <string name="date_today_format">Hoy, %1$s hrs</string>
+    <string name="date_yesterday_format">Ayer, %1$s hrs</string>
+
+    <!-- =====================================================
+         ALIAS LEGACY — los mantiene usando MainActivity
+         ===================================================== -->
+    <string name="titulo_alarma">SafeHome IoT</string>
+    <string name="subtitulo_auth">Autenticación con Firebase</string>
+    <string name="lbl_correo">CORREO ELECTRÓNICO</string>
+    <string name="hint_correo">nombre@correo.com</string>
+    <string name="lbl_password">CONTRASEÑA</string>
+    <string name="hint_password">Ingresa tu contraseña</string>
+    <string name="btn_iniciar_sesion">Iniciar sesión</string>
+    <string name="btn_crear_cuenta">Crear cuenta nueva</string>
+
+    <string name="usuario_format">Usuario: %1$s</string>
+    <string name="nodo_conexion">Nodo: alarma-casa-01</string>
+    <string name="btn_salir">Salir</string>
+    <string name="lbl_estado_sistema">ESTADO DEL SISTEMA</string>
+    <string name="estado_espera">EN ESPERA&#8230;</string>
+    <string name="estado_activada">¡ALARMA ACTIVADA!</string>
+    <string name="estado_desarmada">Sistema desarmado</string>
+    <string name="estado_armada">Sistema armado</string>
+    <string name="ultimo_evento_espera">Último evento: Esperando datos de Wokwi</string>
+    <string name="ultimo_evento_format">Último evento: %1$s</string>
+    <string name="actualizado_espera">Actualizado: --:--:--</string>
+    <string name="actualizado_format">Actualizado: %1$s</string>
+    <string name="lbl_telemetria">TELEMETRÍA DE SENSORES</string>
+    <string name="lbl_sensor_pir1">Sensor PIR 1 (Zona 1):</string>
+    <string name="lbl_sensor_pir2">Sensor PIR 2 (Zona 2):</string>
+    <string name="sensor_sin_movimiento">Sin movimiento</string>
+    <string name="sensor_movimiento_detectado">¡Movimiento detectado!</string>
+    <string name="lbl_sirena">Sirena / Buzzer:</string>
+    <string name="sirena_apagada">Sirena apagada</string>
+    <string name="sirena_sonando">Sirena activada</string>
+    <string name="sirena_reposo">Sirena apagada</string>
+    <string name="lbl_control_alarma">CONTROL DE ALARMA</string>
+    <string name="btn_armar">ARMAR</string>
+    <string name="btn_desarmar">DESARMAR</string>
+    <string name="btn_silenciar">SILENCIAR SIRENA</string>
+    <string name="lbl_log_eventos">REGISTRO DE EVENTOS (LOG)</string>
+    <string name="btn_limpiar">Limpiar</string>
+    <string name="log_iniciando">[Iniciando escucha de eventos...]</string>
+
+</resources>

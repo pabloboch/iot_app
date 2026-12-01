@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sh_bg"
+    tools:context=".HistoryActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center_horizontal"
+        android:maxWidth="@dimen/sh_content_max_width"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/sh_screen_padding_top"
+        android:paddingBottom="@dimen/sh_nav_reserved_space">
+
+        <!-- ===== Cabecera ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/sh_screen_padding_h">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/history_eyebrow"
+                    android:textAppearance="@style/TextAppearance.SafeHome.Eyebrow" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/sh_space_4"
+                    android:text="@string/history_title"
+                    android:textAppearance="@style/TextAppearance.SafeHome.ScreenTitle" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:layout_width="@dimen/sh_touch_min"
+                android:layout_height="@dimen/sh_touch_min">
+
+                <ImageButton
+                    android:id="@+id/btnFilter"
+                    android:layout_width="@dimen/sh_icon_button"
+                    android:layout_height="@dimen/sh_icon_button"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_filter_button"
+                    android:contentDescription="@string/history_filter_cd"
+                    android:padding="@dimen/sh_space_10"
+                    android:src="@drawable/ic_filter"
+                    app:tint="@color/sh_text_tertiary" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- ===== Métricas ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sh_space_22"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/sh_screen_padding_h">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/sh_space_8"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_sensor_normal"
+                android:orientation="vertical"
+                android:padding="@dimen/sh_space_17">
+
+                <TextView
+                    android:id="@+id/txtMetricWeek"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.SafeHome.Metric"
+                    tools:text="12" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/sh_space_4"
+                    android:text="@string/history_metric_week"
+                    android:textAppearance="@style/TextAppearance.SafeHome.Caption" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/sh_space_8"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_sensor_normal"
+                android:orientation="vertical"
+                android:padding="@dimen/sh_space_17">
+
+                <TextView
+                    android:id="@+id/txtMetricHandled"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/history_metric_unknown"
+                    android:textAppearance="@style/TextAppearance.SafeHome.Metric" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/sh_space_4"
+                    android:text="@string/history_metric_handled"
+                    android:textAppearance="@style/TextAppearance.SafeHome.Caption" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ===== Banner de contingencia (sin conexión) ===== -->
+        <TextView
+            android:id="@+id/txtOfflineBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sh_space_12"
+            android:layout_marginHorizontal="@dimen/sh_screen_padding_h"
+            android:background="@drawable/bg_chip_online"
+            android:drawablePadding="@dimen/sh_space_6"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/sh_space_8"
+            android:paddingVertical="@dimen/sh_space_6"
+            android:text="@string/history_offline_banner"
+            android:textAppearance="@style/TextAppearance.SafeHome.Badge"
+            android:textColor="@color/sh_warning"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <!-- ===== Encabezado de lista ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sh_space_25"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/sh_screen_padding_h">
+
+            <TextView
+                android:id="@+id/txtListTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/history_filter_all"
+                android:textAppearance="@style/TextAppearance.SafeHome.SectionTitle" />
+
+            <TextView
+                android:id="@+id/txtEventCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.SafeHome.Label"
+                android:textColor="@color/sh_text_tertiary"
+                tools:text="5 eventos" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/sh_space_12"
+            android:layout_weight="1">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerEvents"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingHorizontal="@dimen/sh_screen_padding_h"
+                android:paddingBottom="@dimen/sh_space_20"
+                tools:listitem="@layout/item_event" />
+
+            <TextView
+                android:id="@+id/txtEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:padding="@dimen/sh_space_20"
+                android:text="@string/history_empty"
+                android:textAppearance="@style/TextAppearance.SafeHome.Body"
+                android:visibility="gone"
+                tools:visibility="visible" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        style="@style/Widget.SafeHome.BottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/sh_nav_height"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="@dimen/sh_space_16"
+        android:layout_marginBottom="@dimen/sh_space_16"
+        app:menu="@menu/bottom_nav" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

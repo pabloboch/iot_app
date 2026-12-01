@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sh_bg"
+    tools:context=".SettingsActivity">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="@dimen/sh_nav_reserved_space">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:maxWidth="@dimen/sh_content_max_width"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/sh_screen_padding_h"
+            android:paddingTop="@dimen/sh_screen_padding_top"
+            android:paddingBottom="@dimen/sh_screen_padding_bottom">
+
+            <!-- ===== Cabecera ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/brand_name"
+                        android:textAppearance="@style/TextAppearance.SafeHome.Meta"
+                        android:textColor="@color/sh_text_secondary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_title"
+                        android:textAppearance="@style/TextAppearance.SafeHome.ScreenTitle" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/chipController"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_chip_online"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/sh_space_8"
+                    android:paddingVertical="@dimen/sh_space_4">
+
+                    <View
+                        android:layout_width="6dp"
+                        android:layout_height="6dp"
+                        android:background="@drawable/bg_dot_online" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/sh_space_6"
+                        android:text="@string/home_controller_online"
+                        android:textAppearance="@style/TextAppearance.SafeHome.Badge"
+                        android:textColor="@color/sh_connection_text" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btnNotifications"
+                    android:layout_width="@dimen/sh_touch_min"
+                    android:layout_height="@dimen/sh_touch_min"
+                    android:layout_marginStart="@dimen/sh_space_6"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/home_cd_notifications"
+                    android:padding="@dimen/sh_space_12"
+                    android:src="@drawable/ic_bell"
+                    app:tint="@color/sh_text_tertiary" />
+            </LinearLayout>
+
+            <!-- ===== ProfileCard ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_22"
+                android:background="@drawable/bg_card_sensor_normal"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/sh_space_17">
+
+                <TextView
+                    android:id="@+id/txtAvatar"
+                    android:layout_width="@dimen/sh_avatar_size"
+                    android:layout_height="@dimen/sh_avatar_size"
+                    android:background="@drawable/bg_avatar"
+                    android:gravity="center"
+                    android:textAppearance="@style/TextAppearance.SafeHome.AvatarInitials"
+                    tools:text="AM" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sh_space_14"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_role"
+                        android:textAppearance="@style/TextAppearance.SafeHome.Meta"
+                        android:textColor="@color/sh_primary" />
+
+                    <TextView
+                        android:id="@+id/txtProfileName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sh_space_2"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textAppearance="@style/TextAppearance.SafeHome.ProfileName"
+                        tools:text="alex@safehome.io" />
+
+                    <TextView
+                        android:id="@+id/txtProfileEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sh_space_2"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textAppearance="@style/TextAppearance.SafeHome.Caption"
+                        tools:text="alex@safehome.io" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/badgeVerified"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge_verified"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/sh_space_6"
+                    android:paddingVertical="@dimen/sh_space_2">
+
+                    <ImageView
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:contentDescription="@string/settings_verified_badge"
+                        android:src="@drawable/ic_verified"
+                        app:tint="@color/sh_positive_bright" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/sh_space_4"
+                        android:text="@string/settings_verified_badge"
+                        android:textAppearance="@style/TextAppearance.SafeHome.Badge"
+                        android:textColor="@color/sh_positive_bright" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ===== Configuración del hogar ===== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_26"
+                android:text="@string/settings_section_home"
+                android:textAppearance="@style/TextAppearance.SafeHome.SectionTitle" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_12"
+                android:background="@drawable/bg_card_sensor_normal"
+                android:orientation="vertical">
+
+                <include
+                    android:id="@+id/rowHome"
+                    layout="@layout/item_settings_row" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/sh_border_width"
+                    android:layout_marginHorizontal="@dimen/sh_space_14"
+                    android:background="@color/sh_border" />
+
+                <include
+                    android:id="@+id/rowNotifications"
+                    layout="@layout/item_settings_row" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/sh_border_width"
+                    android:layout_marginHorizontal="@dimen/sh_space_14"
+                    android:background="@color/sh_border" />
+
+                <include
+                    android:id="@+id/rowSecurity"
+                    layout="@layout/item_settings_row" />
+            </LinearLayout>
+
+            <!-- ===== Controlador ===== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_26"
+                android:text="@string/settings_section_controller"
+                android:textAppearance="@style/TextAppearance.SafeHome.SectionTitle" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_12"
+                android:background="@drawable/bg_card_system_armed"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/sh_space_14">
+
+                <FrameLayout
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_icon_container">
+
+                    <ImageView
+                        android:layout_width="@dimen/sh_icon_20"
+                        android:layout_height="@dimen/sh_icon_20"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/settings_controller_name"
+                        android:src="@drawable/ic_controller"
+                        app:tint="@color/sh_positive_bright" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sh_space_12"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_controller_name"
+                        android:textAppearance="@style/TextAppearance.SafeHome.ControllerName" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sh_space_2"
+                        android:text="@string/settings_controller_last_update"
+                        android:textAppearance="@style/TextAppearance.SafeHome.Meta" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_controller_connected"
+                    android:textAppearance="@style/TextAppearance.SafeHome.Badge"
+                    android:textColor="@color/sh_positive_bright" />
+            </LinearLayout>
+
+            <!-- ===== Cerrar sesión ===== -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCerrarSesion"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/sh_logout_button_height"
+                android:layout_marginTop="@dimen/sh_space_28"
+                android:background="@drawable/bg_logout_button"
+                android:text="@string/settings_logout"
+                android:textAllCaps="false"
+                android:textColor="@color/sh_logout"
+                android:textSize="14sp"
+                app:icon="@drawable/ic_logout"
+                app:iconGravity="textStart"
+                app:iconTint="@color/sh_logout" />
+
+            <!-- ===== Versión ===== -->
+            <TextView
+                android:id="@+id/txtVersion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_18"
+                android:gravity="center"
+                android:textAppearance="@style/TextAppearance.SafeHome.Meta"
+                tools:text="SafeHome IoT · Versión 1.0.0" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        style="@style/Widget.SafeHome.BottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/sh_nav_height"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="@dimen/sh_space_16"
+        android:layout_marginBottom="@dimen/sh_space_16"
+        app:menu="@menu/bottom_nav" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

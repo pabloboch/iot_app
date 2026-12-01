@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_login_gradient"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    tools:context=".LoginActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/sh_screen_padding_h"
+        android:paddingTop="@dimen/sh_space_26"
+        android:paddingBottom="@dimen/sh_space_30">
+
+        <!-- ===== Panel de acceso ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_login_panel"
+            android:orientation="vertical"
+            android:padding="@dimen/sh_space_23"
+            android:maxWidth="@dimen/sh_login_max_width">
+
+            <!-- BrandMark -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@dimen/sh_icon_24"
+                    android:layout_height="@dimen/sh_icon_24"
+                    android:contentDescription="@string/brand_name"
+                    android:src="@drawable/ic_shield_home"
+                    app:tint="@color/sh_primary_bright" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sh_space_8"
+                    android:text="@string/brand_name"
+                    android:textAppearance="@style/TextAppearance.SafeHome.Brand" />
+            </LinearLayout>
+
+            <!-- Bienvenida -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_28"
+                android:text="@string/login_eyebrow"
+                android:textAppearance="@style/TextAppearance.SafeHome.Eyebrow" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_8"
+                android:text="@string/login_title"
+                android:textAppearance="@style/TextAppearance.SafeHome.Hero" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_8"
+                android:text="@string/login_subtitle"
+                android:textAppearance="@style/TextAppearance.SafeHome.Body" />
+
+            <!-- ===== Formulario ===== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_25"
+                android:text="@string/login_label_email"
+                android:textAppearance="@style/TextAppearance.SafeHome.Label" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.SafeHome.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_8"
+                app:startIconDrawable="@drawable/ic_mail"
+                app:startIconTint="@color/sh_text_secondary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etEmail"
+                    style="@style/Widget.SafeHome.TextInputEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/sh_field_height"
+                    android:autofillHints="emailAddress"
+                    android:hint="@string/login_placeholder_email"
+                    android:imeOptions="actionNext"
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_17"
+                android:text="@string/login_label_password"
+                android:textAppearance="@style/TextAppearance.SafeHome.Label" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.SafeHome.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_8"
+                app:endIconMode="password_toggle"
+                app:endIconTint="@color/sh_text_secondary"
+                app:startIconDrawable="@drawable/ic_lock"
+                app:startIconTint="@color/sh_text_secondary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPassword"
+                    style="@style/Widget.SafeHome.TextInputEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/sh_field_height"
+                    android:autofillHints="password"
+                    android:hint="@string/login_placeholder_password"
+                    android:imeOptions="actionDone"
+                    android:inputType="textPassword"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Recuperar contraseña -->
+            <TextView
+                android:id="@+id/btnForgotPassword"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/sh_touch_min"
+                android:layout_gravity="end"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="@dimen/sh_space_4"
+                android:text="@string/login_forgot_password"
+                android:textAppearance="@style/TextAppearance.SafeHome.Label"
+                android:textColor="@color/sh_primary" />
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/progressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="@dimen/sh_space_8"
+                android:indeterminate="true"
+                android:visibility="gone"
+                app:indicatorColor="@color/sh_primary_bright"
+                app:indicatorSize="24dp"
+                app:trackThickness="3dp"
+                tools:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnIniciarSesion"
+                style="@style/Widget.SafeHome.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/sh_space_12"
+                android:text="@string/login_btn_primary" />
+
+            <!-- Nota de seguridad -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_20"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="6dp"
+                    android:layout_height="6dp"
+                    android:background="@drawable/bg_dot_online" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sh_space_8"
+                    android:layout_weight="1"
+                    android:text="@string/login_note_security"
+                    android:textAppearance="@style/TextAppearance.SafeHome.Caption" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

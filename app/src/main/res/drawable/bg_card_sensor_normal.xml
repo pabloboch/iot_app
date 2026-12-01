@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/sh_surface" />
+    <corners android:radius="@dimen/sh_radius_card_lg" />
+    <stroke
+        android:width="@dimen/sh_border_width"
+        android:color="@color/sh_border" />
+</shape>

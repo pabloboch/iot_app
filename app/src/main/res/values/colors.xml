@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ============================================================
+         1. TOKENS GLOBALES DE DISEÑO — SafeHome IoT
+         Referencia 1:1 a dp/sp según la spec de Figma.
+         ============================================================ -->
+
+    <!-- Fondos y superficies -->
+    <color name="sh_bg">#080D14</color>
+    <color name="sh_bg_outer">#05090E</color>
+    <color name="sh_bg_login_top">#101A27</color>
+    <color name="sh_bg_login_mid">#080D14</color>
+    <color name="sh_bg_login_bottom">#06090F</color>
+    <color name="sh_surface">#101822</color>
+    <color name="sh_surface_elevated">#151F2C</color>
+    <color name="sh_surface_soft">#1A2635</color>
+    <color name="sh_panel_login">#0B121B</color>
+    <color name="sh_nav_surface">#101822</color>
+
+    <!-- Primario (cian) -->
+    <color name="sh_primary">#00B4D8</color>
+    <color name="sh_primary_bright">#22D3EE</color>
+    <color name="sh_primary_gradient_start">#00B4D8</color>
+    <color name="sh_primary_gradient_end">#078FB9</color>
+    <color name="sh_primary_soft">#2200B4D8</color>   <!-- #00B4D8 @ 13% -->
+    <color name="sh_on_primary">#031419</color>
+
+    <!-- Texto -->
+    <color name="sh_text_primary">#F4F7FB</color>
+    <color name="sh_text_secondary">#8F9BAB</color>
+    <color name="sh_text_tertiary">#B9C2CE</color>
+    <color name="sh_placeholder">#657181</color>
+
+    <!-- Positivo (verde) -->
+    <color name="sh_positive">#4CAF50</color>
+    <color name="sh_positive_bright">#69D76D</color>
+    <color name="sh_positive_soft">#214CAF50</color>  <!-- #4CAF50 @ 13% -->
+    <color name="sh_connection_text">#9ADF9C</color>
+
+    <!-- Error / alerta (rojo) -->
+    <color name="sh_danger">#FF4C4C</color>
+    <color name="sh_danger_soft">#21FF4C4C</color>    <!-- #FF4C4C @ 13% -->
+    <color name="sh_logout">#FF7676</color>
+
+    <!-- Advertencia / degradado (ámbar) — chip "Sin datos" del watchdog -->
+    <color name="sh_warning">#FFB020</color>
+    <color name="sh_warning_soft">#21FFB020</color>   <!-- #FFB020 @ 13% -->
+
+    <!-- Bordes -->
+    <color name="sh_border">#2194A3B8</color>        <!-- #94A3B8 @ 13% -->
+    <color name="sh_border_strong">#3B94A3B8</color> <!-- #94A3B8 @ 23% -->
+
+    <!-- Control -->
+    <color name="sh_switch_track_off">#394453</color>
+
+    <!-- ============================================================
+         2. ALIAS LEGACY — mantienen compilando MainActivity/LoginActivity
+         ============================================================ -->
+    <color name="colorPrimary">@color/sh_primary</color>
+    <color name="colorPrimaryDark">@color/sh_bg</color>
+    <color name="colorAccent">@color/sh_primary_bright</color>
+    <color name="colorNormal">@color/sh_positive_bright</color>
+    <color name="colorAlarm">@color/sh_danger</color>
+    <color name="colorCardBg">@color/sh_surface</color>
+    <color name="colorScreenBg">@color/sh_bg</color>
+    <color name="colorTextPrimary">@color/sh_text_primary</color>
+    <color name="colorTextSecondary">@color/sh_text_secondary</color>
+    <color name="colorLogBg">@color/sh_bg_outer</color>
+    <color name="colorLogText">@color/sh_primary_bright</color>
+
+</resources>

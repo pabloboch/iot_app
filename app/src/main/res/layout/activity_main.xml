@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sh_bg"
+    tools:context=".MainActivity">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/contentScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingHorizontal="@dimen/sh_screen_padding_h"
+        android:paddingTop="@dimen/sh_screen_padding_top"
+        android:paddingBottom="@dimen/sh_nav_reserved_space">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:maxWidth="@dimen/sh_content_max_width"
+            android:orientation="vertical">
+
+            <!-- ============ AppHeader ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@dimen/sh_icon_24"
+                    android:layout_height="@dimen/sh_icon_24"
+                    android:contentDescription="@string/brand_name"
+                    android:src="@drawable/ic_shield_home"
+                    app:tint="@color/sh_primary_bright" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sh_space_12"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/brand_name"
+                        android:textAppearance="@style/TextAppearance.SafeHome.Meta"
+                        android:textColor="@color/sh_text_secondary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/home_title"
+                        android:textAppearance="@style/TextAppearance.SafeHome.ScreenTitle" />
+                </LinearLayout>
+
+                <!-- Chip de conexión -->
+                <LinearLayout
+                    android:id="@+id/chipController"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_chip_online"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/sh_space_8"
+                    android:paddingVertical="@dimen/sh_space_4">
+
+                    <View
+                        android:id="@+id/dotController"
+                        android:layout_width="6dp"
+                        android:layout_height="6dp"
+                        android:background="@drawable/bg_dot_online" />
+
+                    <TextView
+                        android:id="@+id/txtConexion"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/sh_space_6"
+                        android:text="@string/home_controller_online"
+                        android:textAppearance="@style/TextAppearance.SafeHome.Badge"
+                        android:textColor="@color/sh_connection_text"
+                        tools:text="ESP32: Online" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btnNotifications"
+                    android:layout_width="@dimen/sh_touch_min"
+                    android:layout_height="@dimen/sh_touch_min"
+                    android:layout_marginStart="@dimen/sh_space_6"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/home_cd_notifications"
+                    android:padding="@dimen/sh_space_12"
+                    android:src="@drawable/ic_bell"
+                    app:tint="@color/sh_text_tertiary" />
+            </LinearLayout>
+
+            <!-- ============ SystemStatusCard ============ -->
+            <LinearLayout
+                android:id="@+id/cardSystemStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_22"
+                android:background="@drawable/bg_card_sensor_normal"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/sh_space_18">
+
+                <FrameLayout
+                    android:layout_width="@dimen/sh_touch_min"
+                    android:layout_height="@dimen/sh_touch_min"
+                    android:background="@drawable/bg_icon_container">
+
+                    <ImageView
+                        android:id="@+id/iconSystemStatus"
+                        android:layout_width="@dimen/sh_icon_24"
+                        android:layout_height="@dimen/sh_icon_24"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/lbl_estado_sistema"
+                        android:src="@drawable/ic_shield_home"
+                        app:tint="@color/sh_positive_bright" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sh_space_14"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/lbl_estado_sistema"
+                        android:textAppearance="@style/TextAppearance.SafeHome.Eyebrow"
+                        android:textColor="@color/sh_text_secondary" />
+
+                    <TextView
+                        android:id="@+id/txtEstadoAlarma"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sh_space_4"
+                        android:text="@string/home_state_unknown"
+                        android:textAppearance="@style/TextAppearance.SafeHome.SystemStatus"
+                        android:textColor="@color/sh_text_secondary" />
+
+                    <TextView
+                        android:id="@+id/txtEstadoSistemaDesc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sh_space_2"
+                        android:text="@string/home_state_unknown_desc"
+                        android:textAppearance="@style/TextAppearance.SafeHome.Caption" />
+                </LinearLayout>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchArmed"
+                    style="@style/Widget.SafeHome.Switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sh_space_8"
+                    android:checked="false"
+                    android:enabled="false"
+                    tools:checked="true" />
+            </LinearLayout>
+
+            <!-- ============ SectionHeading: Sensores ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_26"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/home_section_sensors"
+                    android:textAppearance="@style/TextAppearance.SafeHome.SectionTitle" />
+
+                <TextView
+                    android:id="@+id/txtSensoresConectados"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home_sensor_no_motion"
+                    android:textAppearance="@style/TextAppearance.SafeHome.Label"
+                    android:textColor="@color/sh_text_tertiary"
+                    tools:text="2 conectados" />
+            </LinearLayout>
+
+            <!-- ============ Grid de sensores ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_12"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <!-- Sensor PIR 1 -->
+                <LinearLayout
+                    android:id="@+id/cardSensor1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/sh_space_6"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_card_sensor_normal"
+                    android:orientation="vertical"
+                    android:padding="@dimen/sh_space_14">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_icon_container">
+
+                            <ImageView
+                                android:id="@+id/iconSensor1"
+                                android:layout_width="@dimen/sh_icon_18"
+                                android:layout_height="@dimen/sh_icon_18"
+                                android:layout_gravity="center"
+                                android:contentDescription="@string/home_sensor_pir1_name"
+                                android:src="@drawable/ic_sensor_motion"
+                                app:tint="@color/sh_primary_bright" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/sh_space_8"
+                            android:layout_weight="1"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="@string/home_sensor_pir1_name"
+                            android:textAppearance="@style/TextAppearance.SafeHome.SensorName" />
+                    </LinearLayout>
+
+                    <com.example.webservicessencillo.widget.SparklineView
+                        android:id="@+id/graphPir1"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/sh_graph_height"
+                        android:layout_marginTop="@dimen/sh_space_10" />
+
+                    <TextView
+                        android:id="@+id/txtSensorPir1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sh_space_8"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/home_sensor_no_motion"
+                        android:textAppearance="@style/TextAppearance.SafeHome.Label"
+                        android:textColor="@color/sh_positive_bright" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sh_space_2"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/home_sensor_pir1_location"
+                        android:textAppearance="@style/TextAppearance.SafeHome.Meta" />
+                </LinearLayout>
+
+                <!-- Sensor PIR 2 -->
+                <LinearLayout
+                    android:id="@+id/cardSensor2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sh_space_6"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_card_sensor_normal"
+                    android:orientation="vertical"
+                    android:padding="@dimen/sh_space_14">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_icon_container">
+
+                            <ImageView
+                                android:id="@+id/iconSensor2"
+                                android:layout_width="@dimen/sh_icon_18"
+                                android:layout_height="@dimen/sh_icon_18"
+                                android:layout_gravity="center"
+                                android:contentDescription="@string/home_sensor_pir2_name"
+                                android:src="@drawable/ic_sensor_motion"
+                                app:tint="@color/sh_primary_bright" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/sh_space_8"
+                            android:layout_weight="1"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="@string/home_sensor_pir2_name"
+                            android:textAppearance="@style/TextAppearance.SafeHome.SensorName" />
+                    </LinearLayout>
+
+                    <com.example.webservicessencillo.widget.SparklineView
+                        android:id="@+id/graphPir2"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/sh_graph_height"
+                        android:layout_marginTop="@dimen/sh_space_10" />
+
+                    <TextView
+                        android:id="@+id/txtSensorPir2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sh_space_8"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/home_sensor_no_motion"
+                        android:textAppearance="@style/TextAppearance.SafeHome.Label"
+                        android:textColor="@color/sh_positive_bright" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sh_space_2"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/home_sensor_pir2_location"
+                        android:textAppearance="@style/TextAppearance.SafeHome.Meta" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ============ Sirena ============ -->
+            <LinearLayout
+                android:id="@+id/cardSiren"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_26"
+                android:background="@drawable/bg_card_sensor_normal"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/sh_space_17">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/home_section_siren"
+                        android:textAppearance="@style/TextAppearance.SafeHome.Eyebrow"
+                        android:textColor="@color/sh_text_secondary" />
+
+                    <TextView
+                        android:id="@+id/txtEstadoSirena"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sh_space_4"
+                        android:text="@string/home_siren_off"
+                        android:textAppearance="@style/TextAppearance.SafeHome.SensorName"
+                        android:textSize="16sp"
+                        android:textColor="@color/sh_text_primary" />
+
+                    <TextView
+                        android:id="@+id/txtSirenaDesc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sh_space_2"
+                        android:text="@string/home_siren_desc_off"
+                        android:textAppearance="@style/TextAppearance.SafeHome.Caption" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btnSiren"
+                    android:layout_width="@dimen/sh_siren_button"
+                    android:layout_height="@dimen/sh_siren_button"
+                    android:background="@drawable/bg_siren_button"
+                    android:contentDescription="@string/home_cd_siren"
+                    android:padding="@dimen/sh_space_16"
+                    android:src="@drawable/ic_volume_off"
+                    app:tint="@color/sh_text_secondary" />
+            </LinearLayout>
+
+            <!-- ============ Log de eventos ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_26"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/home_section_log"
+                    android:textAppearance="@style/TextAppearance.SafeHome.SectionTitle" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:paddingHorizontal="@dimen/sh_space_8"
+                    android:paddingVertical="@dimen/sh_space_6"
+                    android:text="@string/home_live_indicator"
+                    android:textAppearance="@style/TextAppearance.SafeHome.Live"
+                    android:textColor="@color/sh_positive_bright" />
+
+                <TextView
+                    android:id="@+id/btnLimpiarLog"
+                    android:layout_width="@dimen/sh_touch_min"
+                    android:layout_height="@dimen/sh_touch_min"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:gravity="center"
+                    android:text="@string/home_btn_clear_log"
+                    android:textAppearance="@style/TextAppearance.SafeHome.Label"
+                    android:textColor="@color/sh_primary" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtUltimoEvento"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_8"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/ultimo_evento_espera"
+                android:textAppearance="@style/TextAppearance.SafeHome.Label"
+                android:textColor="@color/sh_text_tertiary" />
+
+            <TextView
+                android:id="@+id/txtTimestamp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_2"
+                android:text="@string/actualizado_espera"
+                android:textAppearance="@style/TextAppearance.SafeHome.Meta" />
+
+            <TextView
+                android:id="@+id/txtLogEventos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sh_space_10"
+                android:background="@drawable/bg_log_console"
+                android:fontFamily="monospace"
+                android:padding="@dimen/sh_space_14"
+                android:scrollbars="vertical"
+                android:textColor="@color/sh_primary_bright"
+                android:textSize="11sp"
+                android:typeface="monospace"
+                tools:text="[14:30:02] movimiento (PIR1)" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ============ Navegación inferior ============ -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        style="@style/Widget.SafeHome.BottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/sh_nav_height"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="@dimen/sh_space_16"
+        android:layout_marginBottom="@dimen/sh_space_16"
+        app:menu="@menu/bottom_nav" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

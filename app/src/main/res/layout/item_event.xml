@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/sh_space_8"
+    android:background="@drawable/bg_card_sensor_normal"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="@dimen/sh_space_14">
+
+    <FrameLayout
+        android:id="@+id/iconContainer"
+        android:layout_width="@dimen/sh_icon_button"
+        android:layout_height="@dimen/sh_icon_button"
+        android:background="@drawable/bg_icon_container">
+
+        <ImageView
+            android:id="@+id/iconEvent"
+            android:layout_width="@dimen/sh_icon_20"
+            android:layout_height="@dimen/sh_icon_20"
+            android:layout_gravity="center"
+            android:contentDescription="@string/history_title"
+            android:src="@drawable/ic_warning"
+            app:tint="@color/sh_danger" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sh_space_12"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txtEventTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.SafeHome.EventTitle"
+            tools:text="Movimiento detectado · Sensor 1" />
+
+        <TextView
+            android:id="@+id/txtEventDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sh_space_2"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.SafeHome.Meta"
+            tools:text="Hoy, 14:30 hrs" />
+
+        <TextView
+            android:id="@+id/txtEventDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sh_space_2"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.SafeHome.Caption"
+            tools:text="Notificación enviada al móvil" />
+    </LinearLayout>
+
+    <ImageView
+        android:layout_width="@dimen/sh_icon_20"
+        android:layout_height="@dimen/sh_icon_20"
+        android:layout_marginStart="@dimen/sh_space_6"
+        android:contentDescription="@string/history_title"
+        android:src="@drawable/ic_chevron_right"
+        app:tint="@color/sh_text_secondary" />
+
+</LinearLayout>

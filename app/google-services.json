@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "173579699619",
+    "firebase_url": "https://proyecto-iot-a4a80-default-rtdb.firebaseio.com",
+    "project_id": "proyecto-iot-a4a80",
+    "storage_bucket": "proyecto-iot-a4a80.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:173579699619:android:63c6a96fffb360221d4616",
+        "android_client_info": {
+          "package_name": "com.example.webservicessencillo"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "173579699619-4tbh04p9hb5jmon302s6k22cutljijv4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDFeSY1eaTX2fg2jLNdhkB8UlFOqRhsdhw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "173579699619-4tbh04p9hb5jmon302s6k22cutljijv4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
