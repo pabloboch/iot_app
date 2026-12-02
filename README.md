@@ -1,4 +1,4 @@
-# SafeHome IoT 🛡️
+# SafeHome IoT
 
 Sistema de alarma anti-intrusión con **ESP32 + Firebase Realtime Database + App Android (Kotlin, Material 3)**.
 
@@ -6,7 +6,7 @@ El ESP32 vigila dos sensores PIR y acciona una sirena; la app Android muestra el
 
 ---
 
-## 🎯 Características
+Características
 
 - **Detección en tiempo real** con dos sensores PIR y sirena PWM no bloqueante (melodía suave).
 - **Multitarea FreeRTOS**: Core 1 atiende hardware, Core 0 atiende red → la sirena nunca espera a la nube.
@@ -17,7 +17,7 @@ El ESP32 vigila dos sensores PIR y acciona una sirena; la app Android muestra el
 - **App Android** con login, dashboard, historial filtrable y ajustes.
 - **Plan de contingencia** completo → ver [`docs/CONTINGENCIA.md`](docs/CONTINGENCIA.md).
 
-## 🏗️ Arquitectura
+Arquitectura
 
 ```text
 ESP32 (Core 1)  Sensores + Sirena + Botón
@@ -27,7 +27,7 @@ ESP32 (Core 0)  tarea_eventos  → POST  /alarma-casa-01/telemetry
 App Android     Escucha /telemetry y /estado; escribe /commands y /estado
 ```
 
-## 🗂️ Estructura del repositorio
+Estructura del repositorio
 
 ```text
 .
@@ -42,7 +42,7 @@ App Android     Escucha /telemetry y /estado; escribe /commands y /estado
 └── README.md
 ```
 
-## 🚀 Puesta en marcha
+Puesta en marcha
 
 ### 1. Firmware (Wokwi)
 
@@ -51,7 +51,7 @@ App Android     Escucha /telemetry y /estado; escribe /commands y /estado
 3. Abre `wokwi/sketch_min.ino` en el editor de Wokwi y añade las librerías `ArduinoJson`, `WiFi`, `HTTPClient`.
 4. Ejecuta la simulación y revisa el **monitor serie** para verificar la conexión y el *heartbeat*.
 
-> ⚠️ `arduino_secrets.h` está en `.gitignore` y **no** debe publicarse.
+> `arduino_secrets.h` está en `.gitignore` y **no** debe publicarse.
 
 ### 2. App Android
 
@@ -64,16 +64,16 @@ App Android     Escucha /telemetry y /estado; escribe /commands y /estado
 ./gradlew app:assembleDebug
 ```
 
-## 🔐 Seguridad
+Seguridad
 
 - **Nunca** subas `wokwi/arduino_secrets.h`, `local.properties` ni `app/google-services.json` a un repositorio público.
 - Las credenciales del ESP32 se gestionan con `USAR_SECRET` (simulación) / Firebase Auth (producción).
 - Las reglas de Firebase Database deben restringir la escritura al usuario autenticado y al UID del dispositivo.
 
-## 🧪 Pruebas
+Pruebas
 
 Las pruebas de caos y validación de contingencia están en [`docs/CONTINGENCIA.md`](docs/CONTINGENCIA.md#6-guion-de-pruebas-de-caos).
 
-## 📄 Licencia
+Licencia
 
 Uso educativo — proyecto académico de IoT.
