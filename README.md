@@ -66,9 +66,7 @@ Puesta en marcha
 
 Seguridad
 
-- **Nunca** subas `wokwi/arduino_secrets.h`, `local.properties` ni `app/google-services.json` a un repositorio público.
 - Las credenciales del ESP32 se gestionan con `USAR_SECRET` (simulación) / Firebase Auth (producción).
-- Las reglas de Firebase Database deben restringir la escritura al usuario autenticado y al UID del dispositivo.
 
 Pruebas
 
